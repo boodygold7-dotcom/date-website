@@ -1,0 +1,176 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffe1ec, #fff7fb);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Georgia, serif;
+    color: #573442;
+    overflow: hidden;
+}
+
+body::before {
+    content: "♡  ✿  ♡  ✿  ♡";
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(216, 91, 148, 0.35);
+    font-size: 40px;
+    letter-spacing: 20px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 45px;
+    border-radius: 28px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    text-align: center;
+    width: 80%;
+    max-width: 720px;
+    position: relative;
+}
+
+h1 {
+    font-size: 42px;
+    margin-bottom: 18px;
+    line-height: 1.2;
+}
+
+p {
+    font-size: 20px;
+    color: #7d606b;
+}
+
+.photo {
+    width: 130px;
+    height: 130px;
+    border-radius: 25px;
+    object-fit: cover;
+    margin-bottom: 20px;
+}
+
+.icon {
+    font-size: 60px;
+    margin-bottom: 15px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+button {
+    border: none;
+    padding: 16px 48px;
+    border-radius: 35px;
+    font-size: 20px;
+    cursor: pointer;
+    margin: 0;
+    font-family: Georgia, serif;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.yes {
+    background: #d85b94;
+    color: white;
+    font-weight: bold;
+}
+
+.no {
+    background: #a96bd6;
+    color: white;
+    position: fixed;
+    left: calc(50% + 90px);
+    top: 68%;
+    transform: none;
+    z-index: 999;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.grid div {
+    background: #fff5f8;
+    padding: 28px 15px;
+    border-radius: 18px;
+    font-size: 21px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: 0.2s;
+}
+
+.grid div:hover {
+    border-color: #d85b94;
+    transform: scale(1.05);
+    background: #fff0f6;
+}
+
+input,
+select {
+    width: 90%;
+    padding: 17px;
+    margin: 12px 0 24px;
+    border-radius: 13px;
+    border: 1px solid #ccc;
+    font-size: 20px;
+    font-family: Georgia, serif;
+}
+
+label {
+    display: block;
+    text-align: left;
+    margin-left: 5%;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.love {
+    color: #d85b94;
+    font-size: 32px;
+    margin-top: 35px;
+}
+
+.final-card h1 {
+    font-size: 44px;
+}
+
+.date-card {
+    max-width: 760px;
+}
+
+@media (max-width: 600px) {
+    .card {
+        width: 85%;
+        padding: 30px 20px;
+    }
+    h1 {
+        font-size: 30px;
+    }
+    .buttons {
+        gap: 15px;
+    }
+    button {
+        padding: 14px 35px;
+        font-size: 18px;
+    }
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    input,
+    select {
+        width: 88%;
+    }
+}
