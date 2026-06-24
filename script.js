@@ -46,6 +46,28 @@ function setDate() {
     window.location.href = "final.html";
 }
 
+async function sendDateToMe(day, time, food, formattedDate) {
+    const formspreeEndpoint = "https://formspree.io/f/mdarakka";
+
+    try {
+        await fetch(formspreeEndpoint, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message: "Someone accepted the date 💖",
+                food: food || "Not selected",
+                date: formattedDate,
+                time: time,
+                raw_date: day
+            })
+        });
+    } catch (error) {
+        console.log("Formspree error:", error);
+    }
+}
+
 function showFinalMessage() {
     const finalText = document.getElementById("finalText");
 
@@ -73,6 +95,13 @@ function showFinalMessage() {
     } else {
         finalText.innerHTML =
             `glad you didn’t say no. be ready on ${formattedDate} at ${time}, I'm coming to get you 🚗`;
+    }
+
+    const alreadySent = localStorage.getItem("sentToMe");
+
+    if (!alreadySent) {
+        sendDateToMe(day, time, food, formattedDate);
+        localStorage.setItem("sentToMe", "yes");
     }
 }
 
